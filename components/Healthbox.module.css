@@ -1,0 +1,265 @@
+.healthbox {
+  background: linear-gradient(
+    135deg,
+    var(--color-forest) 0%,
+    var(--color-forest-light) 50%,
+    var(--color-sage) 100%
+  );
+  color: var(--color-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+.shape1 {
+  width: 400px;
+  height: 400px;
+  background: var(--color-cream);
+  top: -100px;
+  right: -100px;
+}
+
+.shape2 {
+  width: 300px;
+  height: 300px;
+  background: var(--color-gold);
+  bottom: -50px;
+  left: -50px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: var(--text-4xl);
+  text-align: left;
+  color: var(--color-cream);
+  margin-bottom: var(--space-sm);
+}
+
+.subtitle {
+  font-size: var(--text-lg);
+  text-align: left;
+  color: var(--color-gold);
+  margin-bottom: var(--space-2xl);
+}
+
+.description {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-lg);
+  line-height: 1.8;
+  color: rgba(234, 216, 193, 0.9);
+}
+
+.nutritionist {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-xl);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nutritionistIcon {
+  color: var(--color-gold);
+}
+.nutritionistText {
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.features {
+  list-style: none;
+  margin-bottom: var(--space-xl);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-size: var(--text-base);
+  padding: var(--space-xs) 0;
+}
+
+.checkIcon {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.visual {
+  position: relative;
+  height: 400px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    rgba(139, 154, 109, 0.3) 0%,
+    rgba(74, 99, 64, 0.3) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lunchbox {
+  width: 220px;
+  height: 160px;
+  background: var(--color-cream);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.lunchboxLid {
+  position: absolute;
+  top: -20px;
+  left: -10px;
+  right: -10px;
+  height: 40px;
+  background: linear-gradient(
+    180deg,
+    var(--color-cream) 0%,
+    var(--color-cream-dark) 100%
+  );
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transform: rotate(-5deg);
+  transform-origin: bottom left;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.lunchboxContent {
+  position: absolute;
+  inset: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+}
+
+.food {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gentleFloat 3s ease-in-out infinite;
+  color: var(--color-forest);
+}
+
+.food1 {
+  animation-delay: 0s;
+}
+.food2 {
+  animation-delay: -0.75s;
+}
+.food3 {
+  animation-delay: -1.5s;
+}
+.food4 {
+  animation-delay: -2.25s;
+}
+
+.plants {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.plant {
+  animation: plantGrow 4s ease-in-out infinite;
+  transform-origin: bottom center;
+  color: var(--color-cream);
+  opacity: 0.7;
+}
+
+.plant1 {
+  animation-delay: 0s;
+}
+.plant2 {
+  animation-delay: -1.3s;
+}
+.plant3 {
+  animation-delay: -2.6s;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes plantGrow {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2) rotate(5deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .title,
+  .subtitle {
+    text-align: center;
+  }
+  .visual {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lunchbox {
+    width: 180px;
+    height: 130px;
+  }
+  .nutritionist {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,82 @@
+/* ReadRink CSS Custom Properties */
+:root {
+  /* Primary Brand Colors */
+  --color-brown: #763e2a;
+  --color-cream: #ead8c1;
+  --color-forest: #364930;
+
+  /* Extended Palette */
+  --color-brown-light: #9a5d47;
+  --color-brown-dark: #5a2e1f;
+  --color-cream-light: #f5ede3;
+  --color-cream-dark: #d4c4a8;
+  --color-forest-light: #4a6340;
+  --color-sage: #8b9a6d;
+  --color-terracotta: #c4785c;
+  --color-gold: #c9a962;
+
+  /* Functional Colors */
+  --color-text-primary: #2d2420;
+  --color-text-secondary: #5a4a42;
+  --color-background: #f5ede3;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Lato", "Segoe UI", sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.5rem;
+  --text-6xl: 4.5rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Breakpoints (for reference in media queries) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(45, 36, 32, 0.1);
+  --shadow-md: 0 4px 6px rgba(45, 36, 32, 0.1);
+  --shadow-lg: 0 10px 15px rgba(45, 36, 32, 0.15);
+  --shadow-xl: 0 20px 25px rgba(45, 36, 32, 0.2);
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal: 400;
+  --z-tooltip: 500;
+}
