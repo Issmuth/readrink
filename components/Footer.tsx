@@ -18,7 +18,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <Logo width={150} height={20} className="footer__logo-svg" />
+            <Logo width={150} height={20} variant="light" />
             <p className="footer__tagline">Where Stories Brew & Ideas Grow</p>
           </div>
 

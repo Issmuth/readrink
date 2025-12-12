@@ -1652,6 +1652,10 @@ a:focus {
   margin-bottom: var(--space-sm);
 }
 
+.footer__logo-svg {
+  filter: brightness(0) invert(1);
+}
+
 .footer__tagline {
   font-style: italic;
   color: var(--color-cream-dark);

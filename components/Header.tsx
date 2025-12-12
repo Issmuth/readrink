@@ -13,10 +13,16 @@ const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
+// Sections with dark backgrounds that need light (cream) logo
+const darkSections = ["nook", "contact"];
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+
+  // Determine if current section needs light logo
+  const needsLightLogo = darkSections.includes(activeSection) && !isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,7 +66,11 @@ export default function Header() {
   };
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
+    <header
+      className={`${styles.header} ${isScrolled ? styles.scrolled : ""} ${
+        needsLightLogo ? styles.lightLogo : ""
+      }`}
+    >
       <nav className={styles.nav} aria-label="Main navigation">
         <a
           href="#hero"
@@ -68,7 +78,11 @@ export default function Header() {
           onClick={(e) => scrollToSection(e, "#hero")}
           aria-label="ReadRink Home"
         >
-          <Logo width={120} height={16} />
+          <Logo
+            width={120}
+            height={16}
+            variant={needsLightLogo ? "light" : "dark"}
+          />
         </a>
 
         <button

@@ -30,11 +30,33 @@
   font-family: var(--font-display), "Playfair Display", serif;
   font-size: var(--text-2xl);
   font-weight: 700;
-  color: var(--color-brown);
+  display: flex;
+  align-items: center;
 }
 
-.logo:hover {
-  color: var(--color-brown-dark);
+.logo img {
+  transition: filter var(--transition-base);
+}
+
+.logo:hover img {
+  opacity: 0.8;
+}
+
+/* Light logo for dark background sections - invert to cream/white */
+.lightLogo .logo img {
+  filter: brightness(0) invert(1);
+}
+
+.lightLogo .link {
+  color: var(--color-cream);
+}
+
+.lightLogo .link::after {
+  background-color: var(--color-cream);
+}
+
+.lightLogo .toggleBar {
+  background-color: var(--color-cream);
 }
 
 .menu {
