@@ -1,15 +1,31 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { BookOpenText, Coffee, CheckCircle } from "@phosphor-icons/react";
+import { BookOpenText, Briefcase, Buildings } from "@phosphor-icons/react";
 import styles from "./Nook.module.css";
 
-const amenities = [
-  "Comfortable seating",
-  "Warm ambient lighting",
-  "Quiet atmosphere",
-  "Power outlets",
-  "Free Wi-Fi",
+const packages = [
+  {
+    name: "Readers Corner",
+    price: "400",
+    icon: BookOpenText,
+    tagline: "For the bookworms",
+    features: ["Up to 3 hours", "1 Hot Beverage"],
+  },
+  {
+    name: "Workers Corner",
+    price: "600",
+    icon: Briefcase,
+    tagline: "Get stuff done",
+    features: ["Up to 4 hours", "1 Iced Drink"],
+  },
+  {
+    name: "Office Pass",
+    price: "1500",
+    icon: Buildings,
+    tagline: "Make it your office",
+    features: ["Unlimited time", "1 Meal + Water"],
+  },
 ];
 
 export default function Nook() {
@@ -41,50 +57,47 @@ export default function Nook() {
         className={`${styles.curve} ${styles.curveTop}`}
         aria-hidden="true"
       ></div>
-      <div className={styles.wrapper}>
-        <div className={`${styles.content} ${styles.animate}`}>
+
+      <div className="container">
+        <div className={`${styles.header} ${styles.animate}`}>
           <h2 className={styles.title} id="nook-title">
-            The Sanctuary
+            Your Workspace
           </h2>
-          <p className={styles.subtitle}>Your Cozy Corner Awaits</p>
-          <p className={styles.description}>
-            Sink into plush seating, surrounded by the gentle rustle of pages
-            and the aroma of fresh coffee. Whether you&apos;re diving into a
-            novel or powering through work, find your perfect spot.
+          <p className={styles.subtitle}>
+            Need a spot to read, work, or just hang? We&apos;ve got you covered.
           </p>
-          <ul className={styles.amenities}>
-            {amenities.map((amenity) => (
-              <li key={amenity} className={styles.amenity}>
-                <CheckCircle
-                  size={20}
-                  weight="bold"
-                  className={styles.checkIcon}
-                />
-                {amenity}
-              </li>
-            ))}
-          </ul>
         </div>
-        <div className={`${styles.visual} ${styles.animate}`}>
-          <div className={styles.window}>
-            <div className={styles.scene}>
-              <BookOpenText
-                size={48}
-                weight="duotone"
-                className={styles.icon}
-              />
-              <Coffee
-                size={48}
-                weight="duotone"
-                className={`${styles.icon} ${styles.iconCoffee}`}
-              />
-            </div>
-          </div>
-          <div className={styles.glow}></div>
-          <div className={styles.dust}></div>
-          <div className={`${styles.dust} ${styles.dust2}`}></div>
+
+        <div className={styles.packages}>
+          {packages.map((pkg, index) => {
+            const Icon = pkg.icon;
+            return (
+              <div key={index} className={`${styles.card} ${styles.animate}`}>
+                <div className={styles.cardIcon}>
+                  <Icon size={32} weight="duotone" />
+                </div>
+                <h3 className={styles.cardName}>{pkg.name}</h3>
+                <p className={styles.cardTagline}>{pkg.tagline}</p>
+                <div className={styles.cardPrice}>
+                  <span className={styles.priceAmount}>{pkg.price}</span>
+                  <span className={styles.priceCurrency}>ETB</span>
+                </div>
+                <ul className={styles.cardFeatures}>
+                  {pkg.features.map((feature, i) => (
+                    <li key={i}>{feature}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
+
+        <p className={`${styles.note} ${styles.animate}`}>
+          Staying under 2 hours? No worries, just grab a table anywhere. For
+          longer stays, our team will set you up at a workspace table.
+        </p>
       </div>
+
       <div
         className={`${styles.curve} ${styles.curveBottom}`}
         aria-hidden="true"

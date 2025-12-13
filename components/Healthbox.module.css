@@ -6,8 +6,15 @@
     var(--color-sage) 100%
   );
   color: var(--color-cream);
+  padding: var(--space-4xl) 0;
   position: relative;
   overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
 }
 
 .animate {
@@ -16,38 +23,9 @@
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.animate.visible {
+.visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-.shapes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.shape {
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.1;
-}
-
-.shape1 {
-  width: 400px;
-  height: 400px;
-  background: var(--color-cream);
-  top: -100px;
-  right: -100px;
-}
-
-.shape2 {
-  width: 300px;
-  height: 300px;
-  background: var(--color-gold);
-  bottom: -50px;
-  left: -50px;
 }
 
 .grid {
@@ -55,211 +33,302 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3xl);
   align-items: center;
+}
+
+/* Content */
+.content {
   position: relative;
   z-index: 1;
 }
 
-.title {
-  font-size: var(--text-4xl);
-  text-align: left;
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: rgba(255, 255, 255, 0.15);
   color: var(--color-cream);
-  margin-bottom: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+  backdrop-filter: blur(4px);
+}
+
+.badge svg {
+  color: var(--color-terracotta);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  color: var(--color-cream);
+  margin-bottom: var(--space-xs);
 }
 
 .subtitle {
   font-size: var(--text-lg);
-  text-align: left;
   color: var(--color-gold);
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
 }
 
 .description {
-  font-size: var(--text-lg);
-  margin-bottom: var(--space-lg);
+  font-size: var(--text-base);
   line-height: 1.8;
   color: rgba(234, 216, 193, 0.9);
+  margin-bottom: var(--space-xl);
 }
 
-.nutritionist {
+.highlight {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   background: rgba(255, 255, 255, 0.1);
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-xl);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.nutritionistIcon {
+.highlight svg {
   color: var(--color-gold);
 }
-.nutritionistText {
-  font-weight: 600;
-  color: var(--color-gold);
+
+.highlight span {
+  font-weight: 500;
+  color: var(--color-cream);
 }
 
 .features {
   list-style: none;
-  margin-bottom: var(--space-xl);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
 }
 
 .feature {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-bottom: var(--space-md);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
+  color: rgba(234, 216, 193, 0.9);
   padding: var(--space-xs) 0;
 }
 
-.checkIcon {
+.feature svg {
   color: var(--color-gold);
   flex-shrink: 0;
 }
 
+/* Visual */
 .visual {
-  position: relative;
-  height: 400px;
-  border-radius: var(--radius-xl);
-  background: linear-gradient(
-    135deg,
-    rgba(139, 154, 109, 0.3) 0%,
-    rgba(74, 99, 64, 0.3) 100%
-  );
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-}
-
-.lunchbox {
-  width: 220px;
-  height: 160px;
-  background: var(--color-cream);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   position: relative;
-  overflow: hidden;
 }
 
-.lunchboxLid {
-  position: absolute;
-  top: -20px;
-  left: -10px;
-  right: -10px;
-  height: 40px;
-  background: linear-gradient(
-    180deg,
-    var(--color-cream) 0%,
-    var(--color-cream-dark) 100%
-  );
+.boxWrapper {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The Box */
+.box {
+  width: 260px;
+  position: relative;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25));
+}
+
+.boxLid {
+  background: linear-gradient(135deg, #f5f0e8 0%, var(--color-cream) 100%);
+  height: 50px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  transform: rotate(-5deg);
-  transform-origin: bottom left;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transform: rotateX(-15deg) translateY(5px);
+  transform-origin: bottom center;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
 }
 
-.lunchboxContent {
+.lidLabel {
   position: absolute;
-  inset: 20px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-forest);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.boxBody {
+  background: linear-gradient(180deg, var(--color-cream) 0%, #e8e4dc 100%);
+  height: 180px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: var(--space-md);
+  position: relative;
+}
+
+.boxBody::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-forest) 0%,
+    var(--color-sage) 100%
+  );
+}
+
+.compartments {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-sm);
-  padding: var(--space-sm);
+  height: 100%;
 }
 
-.food {
+.compartment {
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: gentleFloat 3s ease-in-out infinite;
-  color: var(--color-forest);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  animation: pulse 2s ease-in-out infinite;
 }
 
-.food1 {
-  animation-delay: 0s;
-}
-.food2 {
-  animation-delay: -0.75s;
-}
-.food3 {
-  animation-delay: -1.5s;
-}
-.food4 {
-  animation-delay: -2.25s;
+.protein {
+  background: linear-gradient(135deg, #c9a962 0%, #b8944d 100%);
 }
 
-.plants {
+.grains {
+  background: linear-gradient(135deg, #a67c52 0%, #8b6544 100%);
+}
+
+.veggies {
+  background: linear-gradient(
+    135deg,
+    var(--color-forest) 0%,
+    var(--color-forest-light) 100%
+  );
+}
+
+.fruits {
+  background: linear-gradient(135deg, var(--color-terracotta) 0%, #d4896d 100%);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* Floating elements */
+.floatingLeaf1,
+.floatingLeaf2,
+.floatingLeaf3 {
   position: absolute;
-  bottom: 20px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-around;
-  pointer-events: none;
+  font-size: 2rem;
+  animation: float 4s ease-in-out infinite;
 }
 
-.plant {
-  animation: plantGrow 4s ease-in-out infinite;
-  transform-origin: bottom center;
-  color: var(--color-cream);
-  opacity: 0.7;
-}
-
-.plant1 {
+.floatingLeaf1 {
+  top: 10%;
+  right: 10%;
   animation-delay: 0s;
 }
-.plant2 {
+
+.floatingLeaf2 {
+  bottom: 20%;
+  left: 5%;
   animation-delay: -1.3s;
 }
-.plant3 {
+
+.floatingLeaf3 {
+  top: 30%;
+  left: 10%;
   animation-delay: -2.6s;
 }
 
-@keyframes gentleFloat {
+@keyframes float {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-15px) rotate(10deg);
   }
 }
 
-@keyframes plantGrow {
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.2) rotate(5deg);
-    opacity: 1;
-  }
-}
-
+/* Responsive */
 @media (max-width: 1024px) {
   .grid {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: var(--space-2xl);
   }
-  .title,
-  .subtitle {
-    text-align: center;
+
+  .features {
+    justify-content: center;
   }
-  .visual {
-    height: 300px;
+
+  .highlight {
+    justify-content: center;
+  }
+
+  .boxWrapper {
+    width: 280px;
+    height: 280px;
+  }
+
+  .box {
+    width: 220px;
+  }
+
+  .boxBody {
+    height: 150px;
   }
 }
 
 @media (max-width: 480px) {
-  .lunchbox {
-    width: 180px;
-    height: 130px;
+  .title {
+    font-size: var(--text-2xl);
   }
-  .nutritionist {
-    flex-direction: column;
-    text-align: center;
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .boxWrapper {
+    width: 240px;
+    height: 240px;
+  }
+
+  .box {
+    width: 200px;
+  }
+
+  .floatingLeaf1,
+  .floatingLeaf2,
+  .floatingLeaf3 {
+    font-size: 1.5rem;
   }
 }

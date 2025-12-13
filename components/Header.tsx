@@ -5,8 +5,7 @@ import Logo from "./Logo";
 import styles from "./Header.module.css";
 
 const navLinks = [
-  { href: "#beverages", label: "Drinks" },
-  { href: "#food", label: "Food" },
+  { href: "#beverages", label: "Menu" },
   { href: "#nook", label: "Nook" },
   { href: "#bookstore", label: "Books" },
   { href: "#healthbox", label: "Healthbox" },

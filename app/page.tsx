@@ -2,11 +2,12 @@
 
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Beverages from "@/components/Beverages";
+import MenuBook from "@/components/MenuBook";
 import Food from "@/components/Food";
 import Nook from "@/components/Nook";
 import Bookstore from "@/components/Bookstore";
 import Healthbox from "@/components/Healthbox";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -18,11 +19,12 @@ export default function Home() {
       <Header />
       <main id="main-content">
         <Hero />
-        <Beverages />
+        <MenuBook />
         <Food />
         <Nook />
         <Bookstore />
         <Healthbox />
+        <Contact />
       </main>
       <Footer />
     </>

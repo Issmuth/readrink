@@ -1,23 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  Grains,
-  Carrot,
-  AppleLogo,
-  Egg,
-  Plant,
-  Leaf,
-  FirstAidKit,
-  CheckCircle,
-} from "@phosphor-icons/react";
+import { Check, Heart, Calendar, Leaf } from "@phosphor-icons/react";
 import styles from "./Healthbox.module.css";
 
 const features = [
   "Fresh, seasonal ingredients",
   "Personalized meal options",
-  "Weekly subscription available",
+  "Monthly subscription available",
   "Dietary accommodations",
+];
+
+const boxContents = [
+  { label: "Protein", color: "protein" },
+  { label: "Grains", color: "grains" },
+  { label: "Veggies", color: "veggies" },
+  { label: "Fruits", color: "fruits" },
 ];
 
 export default function Healthbox() {
@@ -40,20 +38,21 @@ export default function Healthbox() {
 
   return (
     <section
-      className={`section ${styles.healthbox}`}
+      className={styles.healthbox}
       id="healthbox"
       ref={sectionRef}
       aria-labelledby="healthbox-title"
     >
-      <div className={styles.shapes} aria-hidden="true">
-        <div className={`${styles.shape} ${styles.shape1}`}></div>
-        <div className={`${styles.shape} ${styles.shape2}`}></div>
-      </div>
-      <div className="container">
+      <div className={styles.container}>
         <div className={styles.grid}>
+          {/* Content */}
           <div className={`${styles.content} ${styles.animate}`}>
+            <div className={styles.badge}>
+              <Heart size={14} weight="fill" />
+              <span>Nutrition First</span>
+            </div>
             <h2 className={styles.title} id="healthbox-title">
-              The Garden
+              Healthbox
             </h2>
             <p className={styles.subtitle}>Nutrition Meets Delight</p>
             <p className={styles.description}>
@@ -61,74 +60,54 @@ export default function Healthbox() {
               nutrition journey. Crafted by certified nutritionists, each box is
               designed to fuel your body and delight your taste buds.
             </p>
-            <div className={styles.nutritionist}>
-              <FirstAidKit
-                size={32}
-                weight="duotone"
-                className={styles.nutritionistIcon}
-              />
-              <span className={styles.nutritionistText}>
-                Designed by certified nutritionists
-              </span>
+
+            <div className={styles.highlight}>
+              <Calendar size={24} weight="duotone" />
+              <span>Designed by certified nutritionists</span>
             </div>
+
             <ul className={styles.features}>
               {features.map((feature) => (
                 <li key={feature} className={styles.feature}>
-                  <CheckCircle
-                    size={20}
-                    weight="bold"
-                    className={styles.checkIcon}
-                  />
+                  <Check size={18} weight="bold" />
                   {feature}
                 </li>
               ))}
             </ul>
-            <a href="#contact" className={`btn btn--primary ${styles.cta}`}>
-              Start Your Journey
-            </a>
           </div>
+
+          {/* Visual - Modern Box Illustration */}
           <div className={`${styles.visual} ${styles.animate}`}>
-            <div className={styles.lunchbox}>
-              <div className={styles.lunchboxLid}></div>
-              <div className={styles.lunchboxContent}>
-                <Grains
-                  size={32}
-                  weight="duotone"
-                  className={`${styles.food} ${styles.food1}`}
-                />
-                <Carrot
-                  size={32}
-                  weight="duotone"
-                  className={`${styles.food} ${styles.food2}`}
-                />
-                <AppleLogo
-                  size={32}
-                  weight="duotone"
-                  className={`${styles.food} ${styles.food3}`}
-                />
-                <Egg
-                  size={32}
-                  weight="duotone"
-                  className={`${styles.food} ${styles.food4}`}
-                />
+            <div className={styles.boxWrapper}>
+              {/* The Box */}
+              <div className={styles.box}>
+                <div className={styles.boxLid}>
+                  <div className={styles.lidLabel}>
+                    <Leaf size={20} weight="duotone" />
+                    <span>HEALTHBOX</span>
+                  </div>
+                </div>
+                <div className={styles.boxBody}>
+                  <div className={styles.compartments}>
+                    {boxContents.map((item, index) => (
+                      <div
+                        key={item.label}
+                        className={`${styles.compartment} ${
+                          styles[item.color]
+                        }`}
+                        style={{ animationDelay: `${index * 0.2}s` }}
+                      >
+                        <span>{item.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className={styles.plants} aria-hidden="true">
-              <Plant
-                size={32}
-                weight="duotone"
-                className={`${styles.plant} ${styles.plant1}`}
-              />
-              <Leaf
-                size={32}
-                weight="duotone"
-                className={`${styles.plant} ${styles.plant2}`}
-              />
-              <Leaf
-                size={28}
-                weight="duotone"
-                className={`${styles.plant} ${styles.plant3}`}
-              />
+
+              {/* Decorative elements */}
+              <div className={styles.floatingLeaf1}>🥬</div>
+              <div className={styles.floatingLeaf2}>🥕</div>
+              <div className={styles.floatingLeaf3}>🍎</div>
             </div>
           </div>
         </div>

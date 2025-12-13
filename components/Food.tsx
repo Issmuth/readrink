@@ -1,40 +1,42 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  Bread,
-  Grains,
-  Cookie,
-  BowlFood,
-  Leaf,
-  Plant,
-} from "@phosphor-icons/react";
+import { ForkKnife, Coffee, Leaf } from "@phosphor-icons/react";
 import styles from "./Food.module.css";
 
-const foodItems = [
+const categories = [
   {
-    title: "Artisan Sandwiches",
-    description: "Fresh-baked bread with premium fillings",
-    Icon: Bread,
-    highlight: "House-baked daily",
+    title: "Breakfast & Brunch",
+    Icon: ForkKnife,
+    items: [
+      "Croissant Sandwich",
+      "Scrambled Eggs",
+      "Pancakes",
+      "French Toast",
+      "Chechebsa",
+    ],
   },
   {
-    title: "Garden Salads",
-    description: "Crisp greens with house-made dressings",
-    Icon: Grains,
-    highlight: "Farm-fresh produce",
+    title: "Mains & Local",
+    Icon: Leaf,
+    items: [
+      "Chicken Curry",
+      "Fried Rice",
+      "Readrink Combo",
+      "Shiro",
+      "Wraps & Sandwiches",
+    ],
   },
   {
-    title: "Pastry Selection",
-    description: "Freshly baked croissants and muffins",
-    Icon: Cookie,
-    highlight: "Baked every morning",
-  },
-  {
-    title: "Soup of the Day",
-    description: "Hearty, homemade comfort in a bowl",
-    Icon: BowlFood,
-    highlight: "Seasonal recipes",
+    title: "Light Bites",
+    Icon: Coffee,
+    items: [
+      "Fresh Salads",
+      "Sambusa",
+      "French Fries",
+      "Croissants",
+      "English Cake",
+    ],
   },
 ];
 
@@ -58,52 +60,47 @@ export default function Food() {
 
   return (
     <section
-      className={`section ${styles.food}`}
+      className={styles.food}
       id="food"
       ref={sectionRef}
       aria-labelledby="food-title"
     >
-      <div className={styles.decorations} aria-hidden="true">
-        <div className={`${styles.ingredient} ${styles.ingredient1}`}>
-          <Leaf size={32} weight="duotone" />
+      <div className={styles.container}>
+        <div className={`${styles.header} ${styles.animate}`}>
+          <h2 className={styles.title} id="food-title">
+            From Our Kitchen
+          </h2>
+          <p className={styles.subtitle}>
+            Fresh, homemade dishes to fuel your reading sessions
+          </p>
         </div>
-        <div className={`${styles.ingredient} ${styles.ingredient2}`}>
-          <Plant size={32} weight="duotone" />
-        </div>
-        <div className={`${styles.ingredient} ${styles.ingredient3}`}>
-          <Leaf size={28} weight="duotone" />
-        </div>
-      </div>
-      <div className="container">
-        <h2 className={`section__title ${styles.animate}`} id="food-title">
-          The Harvest Table
-        </h2>
-        <p className={`section__subtitle ${styles.animate}`}>
-          Fresh from Farm to Your Favorite Spot
-        </p>
+
         <div className={styles.grid}>
-          {foodItems.map((item, index) => (
-            <article
-              key={item.title}
-              className={`${styles.card} ${styles.animate}`}
-              tabIndex={0}
-              style={{ transitionDelay: `${index * 0.1}s` }}
-            >
-              <div className={styles.cardImage}>
-                <item.Icon
-                  size={64}
-                  weight="duotone"
-                  className={styles.cardIcon}
-                />
+          {categories.map((category, index) => {
+            const Icon = category.Icon;
+            return (
+              <div
+                key={category.title}
+                className={`${styles.card} ${styles.animate}`}
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className={styles.cardIcon}>
+                  <Icon size={28} weight="duotone" />
+                </div>
+                <h3 className={styles.cardTitle}>{category.title}</h3>
+                <ul className={styles.cardItems}>
+                  {category.items.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
               </div>
-              <div className={styles.cardContent}>
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-                <p className={styles.cardDescription}>{item.description}</p>
-                <span className={styles.cardHighlight}>{item.highlight}</span>
-              </div>
-            </article>
-          ))}
+            );
+          })}
         </div>
+
+        <p className={`${styles.note} ${styles.animate}`}>
+          Check our full menu for prices and more options
+        </p>
       </div>
     </section>
   );
